@@ -17,9 +17,9 @@ import io.github.eduardomcb.valiantui.catalog.preview.ComponentEntry
 import io.github.eduardomcb.valiantui.catalog.preview.ComponentExample
 import io.github.eduardomcb.valiantui.components.button.Button
 import io.github.eduardomcb.valiantui.components.button.ButtonVariant
-import io.github.eduardomcb.valiantui.components.separator.Separator
-import io.github.eduardomcb.valiantui.components.separator.SeparatorOrientation
-import io.github.eduardomcb.valiantui.components.separator.SeparatorVariant
+import io.github.eduardomcb.valiantui.components.layout.Separator
+import io.github.eduardomcb.valiantui.components.layout.SeparatorOrientation
+import io.github.eduardomcb.valiantui.components.layout.SeparatorVariant
 import io.github.eduardomcb.valiantui.theme.ValiantColorRole
 import io.github.eduardomcb.valiantui.theme.ValiantTheme
 

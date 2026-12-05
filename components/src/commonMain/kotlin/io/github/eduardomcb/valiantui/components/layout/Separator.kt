@@ -1,4 +1,4 @@
-package io.github.eduardomcb.valiantui.components.separator
+package io.github.eduardomcb.valiantui.components.layout
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
