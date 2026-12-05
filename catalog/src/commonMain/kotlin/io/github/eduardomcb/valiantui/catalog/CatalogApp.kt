@@ -42,6 +42,14 @@ import io.github.eduardomcb.valiantui.catalog.icons.PaperclipIcon
 import io.github.eduardomcb.valiantui.catalog.icons.PlusIcon
 import io.github.eduardomcb.valiantui.catalog.icons.TrashBinIcon
 import io.github.eduardomcb.valiantui.components.button.Button
+import io.github.eduardomcb.valiantui.components.button.CloseButton
+import io.github.eduardomcb.valiantui.components.button.CloseButtonVariant
+import io.github.eduardomcb.valiantui.components.button.ToggleButton
+import io.github.eduardomcb.valiantui.components.button.ToggleButtonGroup
+import io.github.eduardomcb.valiantui.components.button.ToggleButtonGroupOrientation
+import io.github.eduardomcb.valiantui.components.button.ToggleButtonGroupSelectionMode
+import io.github.eduardomcb.valiantui.components.button.ToggleButtonSize
+import io.github.eduardomcb.valiantui.components.button.ToggleButtonVariant
 import io.github.eduardomcb.valiantui.components.button.ButtonGroup
 import io.github.eduardomcb.valiantui.components.button.ButtonGroupPosition
 import io.github.eduardomcb.valiantui.components.button.ButtonSize
@@ -49,9 +57,9 @@ import io.github.eduardomcb.valiantui.components.button.ButtonVariant
 import io.github.eduardomcb.valiantui.components.feedback.Spinner
 import io.github.eduardomcb.valiantui.components.feedback.SpinnerColor
 import io.github.eduardomcb.valiantui.components.feedback.SpinnerSize
-import io.github.eduardomcb.valiantui.components.separator.Separator
-import io.github.eduardomcb.valiantui.components.separator.SeparatorOrientation
-import io.github.eduardomcb.valiantui.components.separator.SeparatorVariant
+import io.github.eduardomcb.valiantui.components.layout.Separator
+import io.github.eduardomcb.valiantui.components.layout.SeparatorOrientation
+import io.github.eduardomcb.valiantui.components.layout.SeparatorVariant
 import io.github.eduardomcb.valiantui.theme.ValiantRadius
 import io.github.eduardomcb.valiantui.theme.ValiantTheme
 import io.github.eduardomcb.valiantui.theme.darkValiantColors
@@ -499,7 +507,301 @@ fun CatalogApp() {
 
             Spacer(modifier = Modifier.height(28.dp))
 
-            // 13. Separator
+            // 13. Close Button
+            CatalogSection(title = "Close Button") {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        CloseButton(onClick = { println("Close pressed") })
+                        CloseButton(onClick = {}, variant = CloseButtonVariant.Ghost)
+                        CloseButton(onClick = {}, variant = CloseButtonVariant.Flat)
+                        CloseButton(onClick = {}, variant = CloseButtonVariant.Light)
+                    }
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        CloseButton(onClick = {}, isDisabled = true)
+                        CloseButton(onClick = {}) {
+                            GearIcon()
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(28.dp))
+
+            // 14. Toggle Button
+            CatalogSection(title = "Toggle Button") {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        ToggleButton(onClick = {}) { Text("Default") }
+                        ToggleButton(
+                            onClick = {},
+                            variant = ToggleButtonVariant.Ghost
+                        ) { Text("Ghost") }
+                    }
+
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        ToggleButton(onClick = {}, size = ToggleButtonSize.Sm) { Text("Small") }
+                        ToggleButton(onClick = {}, size = ToggleButtonSize.Md) { Text("Medium") }
+                        ToggleButton(onClick = {}, size = ToggleButtonSize.Lg) { Text("Large") }
+                    }
+
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        ToggleButton(onClick = {}, isIconOnly = true) { GearIcon() }
+                        ToggleButton(onClick = {}, isSelected = true, isIconOnly = true) { GearIcon() }
+                        ToggleButton(onClick = {}, isDisabled = true) { Text("Disabled") }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(28.dp))
+
+            // 15. Toggle Button Group
+            CatalogSection(title = "Toggle Button Group") {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(24.dp)
+                ) {
+                    ToggleButtonGroupExample(title = "Single selection") {
+                        ToggleButtonGroup(
+                            defaultSelectedKeys = setOf("day"),
+                            disallowEmptySelection = true
+                        ) {
+                            ToggleButton(id = "day") { Text("Day") }
+                            ToggleButton(id = "week") {
+                                ToggleButtonGroup.Separator()
+                                Text("Week")
+                            }
+                            ToggleButton(id = "month") {
+                                ToggleButtonGroup.Separator()
+                                Text("Month")
+                            }
+                        }
+                    }
+
+                    ToggleButtonGroupExample(title = "Multiple selection") {
+                        ToggleButtonGroup(
+                            selectionMode = ToggleButtonGroupSelectionMode.Multiple,
+                            defaultSelectedKeys = setOf("bold", "underline")
+                        ) {
+                            ToggleButton(id = "bold", isIconOnly = true) { Text("B") }
+                            ToggleButton(id = "italic", isIconOnly = true) {
+                                ToggleButtonGroup.Separator()
+                                Text("I")
+                            }
+                            ToggleButton(id = "underline", isIconOnly = true) {
+                                ToggleButtonGroup.Separator()
+                                Text("U")
+                            }
+                            ToggleButton(id = "strike", isIconOnly = true) {
+                                ToggleButtonGroup.Separator()
+                                Text("S")
+                            }
+                        }
+                    }
+
+                    ToggleButtonGroupExample(title = "Sizes") {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(24.dp),
+                            verticalAlignment = Alignment.Bottom
+                        ) {
+                            ToggleButtonGroup(size = ToggleButtonSize.Sm) {
+                                ToggleButton(id = "bold") { Text("Small") }
+                                ToggleButton(id = "italic") {
+                                    ToggleButtonGroup.Separator()
+                                    Text("Text")
+                                }
+                            }
+                            ToggleButtonGroup(size = ToggleButtonSize.Md) {
+                                ToggleButton(id = "bold") { Text("Medium") }
+                                ToggleButton(id = "italic") {
+                                    ToggleButtonGroup.Separator()
+                                    Text("Text")
+                                }
+                            }
+                            ToggleButtonGroup(size = ToggleButtonSize.Lg) {
+                                ToggleButton(id = "bold") { Text("Large") }
+                                ToggleButton(id = "italic") {
+                                    ToggleButtonGroup.Separator()
+                                    Text("Text")
+                                }
+                            }
+                        }
+                    }
+
+                    ToggleButtonGroupExample(title = "Orientation") {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(32.dp),
+                            verticalAlignment = Alignment.Top
+                        ) {
+                            ToggleButtonGroup(
+                                selectionMode = ToggleButtonGroupSelectionMode.Multiple
+                            ) {
+                                ToggleButton(id = "bold", isIconOnly = true) { Text("B") }
+                                ToggleButton(id = "italic", isIconOnly = true) {
+                                    ToggleButtonGroup.Separator()
+                                    Text("I")
+                                }
+                                ToggleButton(id = "underline", isIconOnly = true) {
+                                    ToggleButtonGroup.Separator()
+                                    Text("U")
+                                }
+                            }
+                            ToggleButtonGroup(
+                                orientation = ToggleButtonGroupOrientation.Vertical,
+                                selectionMode = ToggleButtonGroupSelectionMode.Multiple
+                            ) {
+                                ToggleButton(id = "bold", isIconOnly = true) { Text("B") }
+                                ToggleButton(id = "italic", isIconOnly = true) {
+                                    ToggleButtonGroup.Separator()
+                                    Text("I")
+                                }
+                                ToggleButton(id = "underline", isIconOnly = true) {
+                                    ToggleButtonGroup.Separator()
+                                    Text("U")
+                                }
+                            }
+                        }
+                    }
+
+                    ToggleButtonGroupExample(title = "Full width") {
+                        Column(
+                            modifier = Modifier.width(360.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            ToggleButtonGroup(
+                                fullWidth = true,
+                                selectionMode = ToggleButtonGroupSelectionMode.Multiple
+                            ) {
+                                ToggleButton(id = "bold", isIconOnly = true) { Text("B") }
+                                ToggleButton(id = "italic", isIconOnly = true) {
+                                    ToggleButtonGroup.Separator()
+                                    Text("I")
+                                }
+                                ToggleButton(id = "underline", isIconOnly = true) {
+                                    ToggleButtonGroup.Separator()
+                                    Text("U")
+                                }
+                                ToggleButton(id = "strike", isIconOnly = true) {
+                                    ToggleButtonGroup.Separator()
+                                    Text("S")
+                                }
+                            }
+                            ToggleButtonGroup(
+                                fullWidth = true,
+                                defaultSelectedKeys = setOf("center")
+                            ) {
+                                ToggleButton(id = "left") { Text("Left") }
+                                ToggleButton(id = "center") {
+                                    ToggleButtonGroup.Separator()
+                                    Text("Center")
+                                }
+                                ToggleButton(id = "right") {
+                                    ToggleButtonGroup.Separator()
+                                    Text("Right")
+                                }
+                            }
+                        }
+                    }
+
+                    ToggleButtonGroupExample(title = "Disabled") {
+                        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                            ToggleButtonGroup(
+                                isDisabled = true,
+                                selectionMode = ToggleButtonGroupSelectionMode.Multiple
+                            ) {
+                                ToggleButton(id = "bold") { Text("Bold") }
+                                ToggleButton(id = "italic") {
+                                    ToggleButtonGroup.Separator()
+                                    Text("Italic")
+                                }
+                            }
+                            ToggleButtonGroup(
+                                selectionMode = ToggleButtonGroupSelectionMode.Multiple
+                            ) {
+                                ToggleButton(id = "bold") { Text("Bold") }
+                                ToggleButton(id = "italic", isDisabled = true) {
+                                    ToggleButtonGroup.Separator()
+                                    Text("Italic")
+                                }
+                            }
+                        }
+                    }
+
+                    ToggleButtonGroupExample(title = "Without separator and detached") {
+                        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                            ToggleButtonGroup(
+                                selectionMode = ToggleButtonGroupSelectionMode.Multiple
+                            ) {
+                                ToggleButton(id = "bold", isIconOnly = true) { Text("B") }
+                                ToggleButton(id = "italic", isIconOnly = true) { Text("I") }
+                                ToggleButton(id = "underline", isIconOnly = true) { Text("U") }
+                            }
+                            ToggleButtonGroup(
+                                isDetached = true,
+                                selectionMode = ToggleButtonGroupSelectionMode.Multiple
+                            ) {
+                                ToggleButton(id = "bold", isIconOnly = true) { Text("B") }
+                                ToggleButton(id = "italic", isIconOnly = true) { Text("I") }
+                                ToggleButton(id = "underline", isIconOnly = true) { Text("U") }
+                            }
+                        }
+                    }
+
+                    var selectedKeys by remember { mutableStateOf(setOf("bold")) }
+                    ToggleButtonGroupExample(title = "Controlled") {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            ToggleButtonGroup(
+                                selectedKeys = selectedKeys,
+                                selectionMode = ToggleButtonGroupSelectionMode.Multiple,
+                                onSelectionChange = { selectedKeys = it }
+                            ) {
+                                ToggleButton(id = "bold", isIconOnly = true) { Text("B") }
+                                ToggleButton(id = "italic", isIconOnly = true) {
+                                    ToggleButtonGroup.Separator()
+                                    Text("I")
+                                }
+                                ToggleButton(id = "underline", isIconOnly = true) {
+                                    ToggleButtonGroup.Separator()
+                                    Text("U")
+                                }
+                            }
+                            Text(
+                                text = "Selected: ${selectedKeys.joinToString().ifEmpty { "None" }}",
+                                style = ValiantTheme.typography.tiny,
+                                color = animatedFg.copy(alpha = 0.65f)
+                            )
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(28.dp))
+
+            // 16. Separator
             CatalogSection(title = "Separator") {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
@@ -553,6 +855,24 @@ fun CatalogApp() {
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun ToggleButtonGroupExample(
+    title: String,
+    content: @Composable () -> Unit
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            text = title,
+            style = ValiantTheme.typography.small,
+            color = ValiantTheme.colors.muted
+        )
+        content()
     }
 }
 

@@ -2,7 +2,10 @@ package io.github.eduardomcb.valiantui.catalog.preview
 
 import io.github.eduardomcb.valiantui.catalog.preview.components.ButtonEntry
 import io.github.eduardomcb.valiantui.catalog.preview.components.ButtonGroupEntry
+import io.github.eduardomcb.valiantui.catalog.preview.components.CloseButtonEntry
 import io.github.eduardomcb.valiantui.catalog.preview.components.SeparatorEntry
+import io.github.eduardomcb.valiantui.catalog.preview.components.ToggleButtonEntry
+import io.github.eduardomcb.valiantui.catalog.preview.components.ToggleButtonGroupEntry
 import io.github.eduardomcb.valiantui.catalog.preview.components.SpinnerEntry
 
 /**
@@ -12,6 +15,9 @@ object PreviewRegistry {
     private val rawEntries: List<ComponentEntry> = listOf(
         ButtonEntry,
         ButtonGroupEntry,
+        CloseButtonEntry,
+        ToggleButtonEntry,
+        ToggleButtonGroupEntry,
         SeparatorEntry,
         SpinnerEntry
     )
